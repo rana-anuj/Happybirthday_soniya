@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise for Soniya</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e7,#ffe8a3,#cdb4ff);
+  font-family:sans-serif;
+  overflow:hidden;
+}
+
+.game{
+  width:360px;
+  height:640px;
+  border-radius:25px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(#ffd6e7,#fff0f5);
+  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+.emoji{
+  position:absolute;
+  font-size:22px;
+  animation:float 7s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(700px);opacity:0}
+  to{transform:translateY(-50px);opacity:1}
+}
+
+.girl{
+  position:absolute;
+  top:50px;
+  width:100%;
+  text-align:center;
+  font-size:90px;
+  animation:girlBounce 2s ease-in-out infinite;
+}
+
+@keyframes girlBounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+
+.glasses{
+  position:absolute;
+  font-size:40px;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.bow{
+  font-size:28px;
+  margin-top:-10px;
+}
+
+.girl-name{
+  font-size:24px;
+  color:#ff2e63;
+  font-weight:bold;
+  margin-top:5px;
+}
+
+.boy{
+  position:absolute;
+  bottom:80px;
+  width:100%;
+  text-align:center;
+  font-size:90px;
+  animation:boyBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes boyBounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+
+.letter{
+  font-size:40px;
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+}
+
+.open-text{
+  font-size:14px;
+  font-weight:bold;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+.popup{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  visibility:hidden;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  animation:pop 0.5s ease;
+  width:80%;
+}
+
+@keyframes pop{
+  from{transform:scale(0.5);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.title{
+  font-size:28px;
+  color:#ff2e63;
+}
+
+.btn{
+  margin-top:15px;
+  padding:8px 15px;
+  border:none;
+  background:#ff2e63;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+<div id="emojis"></div>
+
+<!-- Girl -->
+<div class="girl">
+  👧🏻
+  <div class="glasses">👓</div>
+  <div class="bow">🎀</div>
+  <div class="girl-name">Soniya</div>
+</div>
+
+<!-- Boy -->
+<div class="boy">
+  👦🏻
+  <div class="letter" id="letter">💌</div>
+  <div class="open-text">OPEN</div>
+</div>
+
+<!-- Popup message -->
+<div class="popup" id="popup">
+  <div class="card">
+    <div class="title">Happy Birthday Soniya 🎂</div>
+    <p>
+      Dear Soniya,<br><br>
+      On this beautiful day, I just want to say how special you are.  
+      Your smile has a way of melting hearts and bringing warmth even on the coldest days.  
+      May your life always be filled with endless happiness, soft laughter, sweet dreams, and moments that make your heart glow. 💖<br><br>
+      Keep shining the way you always do, because the world becomes a little brighter when you smile.  
+      I hope this year brings you peace, success, and all the beautiful things you truly deserve. ✨<br><br>
+      Once again, Happy Birthday to someone incredibly special. 🎉<br><br>
+      — @rana
+    </p>
+    <button class="btn" onclick="closeCard()">Close</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+const letter = document.getElementById("letter");
+const popup = document.getElementById("popup");
+const emojis = document.getElementById("emojis");
+
+const birthdayEmojis = ["🎂","🎉","🎈","🎁","✨"];
+
+letter.onclick = () => {
+  popup.style.visibility = "visible";
+  startCelebration();
+};
+
+function closeCard(){
+  popup.style.visibility="hidden";
+}
+
+function createEmoji(){
+  let e=document.createElement("div");
+  e.className="emoji";
+  e.innerHTML=birthdayEmojis[Math.floor(Math.random()*birthdayEmojis.length)];
+  e.style.left=Math.random()*360+"px";
+  emojis.appendChild(e);
+  setTimeout(()=>e.remove(),7000);
+}
+
+function startCelebration(){
+  for(let i=0;i<40;i++){
+    setTimeout(createEmoji, i*80);
+  }
+}
+
+setInterval(createEmoji,700);
+</script>
+
+</body>
+</html>
